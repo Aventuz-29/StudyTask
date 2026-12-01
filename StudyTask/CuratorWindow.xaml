@@ -3,49 +3,28 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Кабинет куратора"
         Height="620"
-        Width="940"
+        Width="1000"
         WindowStartupLocation="CenterScreen"
         Loaded="Window_Loaded">
 
     <DockPanel Margin="16">
-
         <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
-            <TextBlock x:Name="TitleTextBlock"
-                       Text="Мои задачи"
-                       FontSize="22"
-                       FontWeight="SemiBold"
-                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="TitleTextBlock" Text="Мои задачи" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
 
-            <Button x:Name="CreateTaskButton"
-                    Content="Создать задачу"
-                    Width="170"
-                    Height="34"
-                    HorizontalAlignment="Right"
-                    Click="CreateTaskButton_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="PublishButton" Content="Опубликовать" Width="150" Height="34" Margin="0,0,10,0" Click="PublishButton_Click"/>
+                <Button x:Name="CreateTaskButton" Content="Создать задачу" Width="170" Height="34" Click="CreateTaskButton_Click"/>
+            </StackPanel>
         </Grid>
 
-        <DataGrid x:Name="TasksGrid"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  CanUserAddRows="False"
-                  HeadersVisibility="Column"
-                  GridLinesVisibility="Horizontal"
-                  AlternatingRowBackground="#F5F7FA">
+        <DataGrid x:Name="TasksGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal" AlternatingRowBackground="#F5F7FA">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Название"
-                                    Binding="{Binding Title}"
-                                    Width="*"/>
-                <DataGridTextColumn Header="Дедлайн"
-                                    Binding="{Binding Deadline, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
-                                    Width="170"/>
-                <DataGridTextColumn Header="Группа"
-                                    Binding="{Binding TargetGroup.Name}"
-                                    Width="160"/>
-                <DataGridTextColumn Header="Тип"
-                                    Binding="{Binding Type}"
-                                    Width="130"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Дедлайн" Binding="{Binding Deadline, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="170"/>
+                <DataGridTextColumn Header="Группа" Binding="{Binding TargetGroup.Name}" Width="160"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="130"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="130"/>
             </DataGrid.Columns>
         </DataGrid>
-
     </DockPanel>
 </Window>

@@ -1,0 +1,49 @@
+﻿<Window x:Class="StudyTask.SubmitTaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сдача работы"
+        Height="420"
+        Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="TaskTitleTextBlock"
+                   Text="Задача"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,16"/>
+
+        <TextBlock Grid.Row="1" Text="Комментарий" Margin="0,0,0,4"/>
+        <TextBox   Grid.Row="2" x:Name="CommentTextBox"
+                   Height="120"
+                   Padding="6,4"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Margin="0,0,0,14"/>
+
+        <TextBlock Grid.Row="3" Text="Ссылка на файл" Margin="0,0,0,4"/>
+        <TextBox   Grid.Row="4" x:Name="FileLinkTextBox"
+                   Height="32"
+                   Padding="6,4"
+                   VerticalContentAlignment="Center"
+                   VerticalAlignment="Top"/>
+
+        <Button Grid.Row="5" x:Name="SendButton"
+                Content="Отправить на проверку"
+                Height="38"
+                Margin="0,20,0,0"
+                Click="SendButton_Click"/>
+    </Grid>
+</Window>

@@ -39,6 +39,15 @@ namespace StudyTask.Models
                 Status = value.Status;
             }
         }
+        public string StatusText => Status switch
+        {
+            WorkStatus.Active => "Активна",
+            WorkStatus.Submitted => "На проверке",
+            WorkStatus.Accepted => "Принято",
+            WorkStatus.ReturnedForRevision => "На доработке",
+            WorkStatus.Overdue => "Просрочена",
+            _ => Status.ToString()
+        };
 
         public void Submit(string? comment, string? fileLink, DateTime now)
             => CurrentState.Submit(this, comment, fileLink, now);

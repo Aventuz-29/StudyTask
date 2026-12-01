@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using Microsoft.EntityFrameworkCore;
 using StudyTask.Data;
 using StudyTask.Models;
 
@@ -12,7 +13,6 @@ namespace StudyTask
         private readonly AppDbContext _context = new AppDbContext();
         private readonly Curator _curator;
 
-        /// <summary>true, если задача сохранена — тогда список в CuratorWindow перезагрузится.</summary>
         public bool TaskCreated { get; private set; }
 
         public TaskEditorWindow(Curator curator)
@@ -35,8 +35,8 @@ namespace StudyTask
 
         private void LoadGroups()
         {
-            // группы, которые ведёт текущий куратор
             var groups = _context.Groups
+                                 .Include(g => g.Students)
                                  .Where(g => g.CuratorId == _curator.Id)
                                  .OrderBy(g => g.Name)
                                  .ToList();
@@ -53,7 +53,6 @@ namespace StudyTask
             string title = TitleTextBox.Text.Trim();
             string description = DescriptionTextBox.Text.Trim();
 
-            // 1. Проверка полей
             if (string.IsNullOrWhiteSpace(title))
             {
                 MessageBox.Show("Введите название задачи.", "Задача",
@@ -84,26 +83,32 @@ namespace StudyTask
 
             if (!(GroupComboBox.SelectedItem is Group group))
             {
-                MessageBox.Show("Выберите группу. Если список пуст — за этой учётной записью не закреплена ни одна группа.",
-                                "Задача",
-                                MessageBoxButton.OK,
-                                MessageBoxImage.Warning);
+                MessageBox.Show("Выберите группу.", "Задача",
+                                MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            // 2. Дедлайн: дата из DatePicker + время 23:59
             DateTime deadline = DeadlinePicker.SelectedDate.Value.Date
                 .AddHours(23)
                 .AddMinutes(59);
 
+            bool publishNow = PublishCheckBox.IsChecked == true;
+
+            if (publishNow && group.Students.Count == 0)
+            {
+                MessageBox.Show("В выбранной группе нет студентов — задача будет сохранена как черновик.",
+                                "Задача",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Information);
+                publishNow = false;
+            }
+
             try
             {
-                // 3. Куратор из контекста этого окна (переданный объект — из уже закрытого контекста)
                 Curator trackedCurator = _context.Users
                     .OfType<Curator>()
                     .First(u => u.Id == _curator.Id);
 
-                // 4. Создание задачи через фабрику
                 Models.TaskFactory factory = new Models.TaskFactory();
                 TaskEntity task = factory.CreateTask(
                     title,
@@ -113,14 +118,28 @@ namespace StudyTask
                     trackedCurator,
                     group);
 
-                // 5. Сохранение
                 _context.Tasks.Add(task);
+
+                if (publishNow)
+                {
+                    task.Publish();
+
+                    List<TaskCompletion> completions =
+                        factory.CreateCompletionsForGroup(task, group);
+
+                    _context.TaskCompletions.AddRange(completions);
+                }
+
                 _context.SaveChanges();
 
                 TaskCreated = true;
 
-                MessageBox.Show("Задача сохранена.", "Задача",
-                                MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(publishNow
+                                    ? "Задача опубликована для студентов группы."
+                                    : "Задача сохранена как черновик.",
+                                "Задача",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Information);
 
                 Close();
             }

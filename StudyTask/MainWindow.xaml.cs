@@ -76,8 +76,8 @@ namespace StudyTask
                 case 1 when user is Curator curator:
                     targetWindow = new CuratorWindow(curator);
                     break;
-                case 2:
-                    targetWindow = new StudentWindow();
+                case 2 when user is Student student:
+                    targetWindow = new StudentWindow(student);
                     break;
                 case 3:
                     targetWindow = new AdminWindow();

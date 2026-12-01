@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace StudyTask.Models
 {
@@ -27,5 +28,6 @@ namespace StudyTask.Models
         public bool IsOverdue(DateTime now) => Deadline < now;
         public bool IsPersonal() => TargetStudentId.HasValue;
         public void Publish() => IsPublished = true;
+        public string StatusText => IsPublished ? "Опубликована" : "Черновик";
     }
 }
