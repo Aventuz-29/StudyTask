@@ -1,0 +1,34 @@
+﻿<Window x:Class="StudyTask.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="О программе"
+        Height="350"
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <StackPanel Margin="30" VerticalAlignment="Center">
+
+        <TextBlock Text="ТЕМА: Разработка системы управления задачами для кураторов и студентов"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   TextWrapping="Wrap"/>
+
+        <TextBlock Text="Исполнитель: Кузнецов Владислав Андреевич"
+                   Margin="0,16,0,0"
+                   TextWrapping="Wrap"/>
+
+        <TextBlock Text="Год: 2026" Margin="0,8,0,0"/>
+
+
+        <Button x:Name="CloseButton"
+                Content="Закрыть"
+                Width="120"
+                Height="34"
+                Margin="0,28,0,0"
+                HorizontalAlignment="Left"
+                IsDefault="True"
+                IsCancel="True"
+                Click="CloseButton_Click"/>
+    </StackPanel>
+</Window>

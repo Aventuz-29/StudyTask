@@ -42,6 +42,16 @@ namespace StudyTask
             LoadPending();
         }
 
+        private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            AboutWindow about = new AboutWindow
+            {
+                Owner = this
+            };
+
+            about.ShowDialog();
+        }
+
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
             MainWindow login = new MainWindow();

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="StudyTask.Test/StudyTask.Test.csproj" Id="50bf2209-4a1b-4ba1-a368-ed355eaee86f" />
   <Project Path="StudyTask/StudyTask.csproj" />
 </Solution>

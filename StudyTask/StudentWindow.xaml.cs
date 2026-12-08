@@ -96,6 +96,16 @@ namespace StudyTask
             }
         }
 
+        private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            AboutWindow about = new AboutWindow
+            {
+                Owner = this
+            };
+
+            about.ShowDialog();
+        }
+
         private void SubmitButton_Click(object sender, RoutedEventArgs e)
         {
             if (!(TasksGrid.SelectedItem is TaskCompletion completion))

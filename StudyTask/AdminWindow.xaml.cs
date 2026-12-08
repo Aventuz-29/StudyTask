@@ -67,6 +67,16 @@ namespace StudyTask
             }
         }
 
+        private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            AboutWindow about = new AboutWindow
+            {
+                Owner = this
+            };
+
+            about.ShowDialog();
+        }
+
         private void CreateGroupButton_Click(object sender, RoutedEventArgs e)
         {
             GroupEditorWindow editor = new GroupEditorWindow { Owner = this };
