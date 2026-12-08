@@ -2,13 +2,106 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Кабинет администратора"
-        Height="420"
-        Width="700"
-        WindowStartupLocation="CenterScreen">
-    <Grid>
-        <TextBlock Text="Вы вошли как Администратор"
-                   FontSize="24"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"/>
-    </Grid>
+        Height="640"
+        Width="1080"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded">
+
+    <DockPanel Margin="16">
+
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock Text="Администратор"
+               FontSize="22"
+               FontWeight="SemiBold"
+               VerticalAlignment="Center"/>
+
+            <Button x:Name="LogoutButton"
+            Content="Выход"
+            Width="110"
+            Height="32"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Click="LogoutButton_Click"/>
+        </Grid>
+
+        <TabControl x:Name="MainTabs">
+
+            <TabItem Header="Группы">
+                <DockPanel Margin="8">
+
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="CreateGroupButton"
+                                Content="Создать группу"
+                                Width="160" Height="34" Margin="0,0,20,0"
+                                Click="CreateGroupButton_Click"/>
+
+                        <TextBlock Text="Куратор:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="CuratorsComboBox"
+                                  Width="220" Height="32" Margin="0,0,8,0"
+                                  DisplayMemberPath="FullName"/>
+                        <Button x:Name="AssignCuratorButton"
+                                Content="Назначить куратора"
+                                Width="180" Height="34"
+                                Click="AssignCuratorButton_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GroupsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              AlternatingRowBackground="#F5F7FA">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                            <DataGridTextColumn Header="Специальность" Binding="{Binding Specialty}" Width="*"/>
+                            <DataGridTextColumn Header="Курс" Binding="{Binding Course}" Width="80"/>
+                            <DataGridTextColumn Header="Куратор" Binding="{Binding Curator.FullName}" Width="240"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Пользователи">
+                <DockPanel Margin="8">
+
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Группа:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="GroupsComboBox"
+                                  Width="220" Height="32" Margin="0,0,16,0"
+                                  DisplayMemberPath="Name"/>
+
+                        <Button x:Name="AddToGroupButton"
+                                Content="Добавить в группу"
+                                Width="170" Height="34" Margin="0,0,10,0"
+                                Click="AddToGroupButton_Click"/>
+                        <Button x:Name="ExcludeFromGroupButton"
+                                Content="Исключить из группы"
+                                Width="180" Height="34"
+                                Click="ExcludeFromGroupButton_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="UsersGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              AlternatingRowBackground="#F5F7FA">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="160"/>
+                            <DataGridTextColumn Header="Роль" Binding="{Binding Role.Name}" Width="160"/>
+                            <DataGridTextColumn Header="Группа" Binding="{Binding Group.Name}" Width="180"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </DockPanel>
+            </TabItem>
+
+        </TabControl>
+    </DockPanel>
 </Window>

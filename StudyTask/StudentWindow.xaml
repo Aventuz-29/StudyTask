@@ -16,12 +16,21 @@
                        FontWeight="SemiBold"
                        VerticalAlignment="Center"/>
 
-            <Button x:Name="SubmitButton"
-                    Content="Сдать работу"
-                    Width="170"
-                    Height="34"
-                    HorizontalAlignment="Right"
-                    Click="SubmitButton_Click"/>
+            <StackPanel Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center">
+                <Button x:Name="SubmitButton"
+            Content="Сдать работу"
+            Width="170"
+            Height="34"
+            Margin="0,0,10,0"
+            Click="SubmitButton_Click"/>
+                <Button x:Name="LogoutButton"
+            Content="Выход"
+            Width="110"
+            Height="34"
+            Click="LogoutButton_Click"/>
+            </StackPanel>
         </Grid>
 
         <DataGrid x:Name="TasksGrid"

@@ -25,7 +25,9 @@ namespace StudyTask
 
         private void LoadRoles()
         {
+            // роль Administrator выдаётся только через админку, при регистрации недоступна
             List<Role> roles = _context.Roles
+                                       .Where(r => r.Name != nameof(Administrator))
                                        .OrderBy(r => r.Id)
                                        .ToList();
 

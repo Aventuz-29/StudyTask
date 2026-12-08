@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using Microsoft.EntityFrameworkCore;
 using StudyTask.Data;
 using StudyTask.Models;
@@ -46,6 +47,47 @@ namespace StudyTask
 
             if (groups.Count > 0)
                 GroupComboBox.SelectedIndex = 0;
+
+            LoadStudents();
+            UpdateStudentControls();
+        }
+
+        private void LoadStudents()
+        {
+            if (!(GroupComboBox.SelectedItem is Group group))
+            {
+                StudentComboBox.ItemsSource = null;
+                return;
+            }
+
+            List<Student> students = group.Students
+                                          .OrderBy(s => s.FullName)
+                                          .ToList();
+
+            StudentComboBox.ItemsSource = students;
+
+            if (students.Count > 0)
+                StudentComboBox.SelectedIndex = 0;
+        }
+
+        private void UpdateStudentControls()
+        {
+            bool isPersonal = PersonalCheckBox.IsChecked == true;
+            bool hasStudents = StudentComboBox.Items.Count > 0;
+
+            StudentComboBox.IsEnabled = isPersonal && hasStudents;
+            StudentLabel.Opacity = isPersonal ? 1.0 : 0.5;
+        }
+
+        private void GroupComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            LoadStudents();
+            UpdateStudentControls();
+        }
+
+        private void PersonalCheckBox_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateStudentControls();
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
@@ -88,18 +130,32 @@ namespace StudyTask
                 return;
             }
 
+            Student targetStudent = null;
+
+            if (PersonalCheckBox.IsChecked == true)
+            {
+                if (!(StudentComboBox.SelectedItem is Student selectedStudent))
+                {
+                    MessageBox.Show("Выберите студента для персональной задачи.", "Задача",
+                                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                targetStudent = selectedStudent;
+            }
+
             DateTime deadline = DeadlinePicker.SelectedDate.Value.Date
                 .AddHours(23)
                 .AddMinutes(59);
 
             bool publishNow = PublishCheckBox.IsChecked == true;
 
-            if (publishNow && group.Students.Count == 0)
+            int recipientsCount = targetStudent != null ? 1 : group.Students.Count;
+
+            if (publishNow && recipientsCount == 0)
             {
-                MessageBox.Show("В выбранной группе нет студентов — задача будет сохранена как черновик.",
-                                "Задача",
-                                MessageBoxButton.OK,
-                                MessageBoxImage.Information);
+                MessageBox.Show("Получателей нет — задача будет сохранена как черновик.",
+                                "Задача", MessageBoxButton.OK, MessageBoxImage.Information);
                 publishNow = false;
             }
 
@@ -116,13 +172,15 @@ namespace StudyTask
                     taskType,
                     deadline,
                     trackedCurator,
-                    group);
+                    group,
+                    targetStudent);
 
                 _context.Tasks.Add(task);
 
                 if (publishNow)
                 {
                     task.Publish();
+
 
                     List<TaskCompletion> completions =
                         factory.CreateCompletionsForGroup(task, group);
@@ -134,21 +192,21 @@ namespace StudyTask
 
                 TaskCreated = true;
 
-                MessageBox.Show(publishNow
-                                    ? "Задача опубликована для студентов группы."
-                                    : "Задача сохранена как черновик.",
-                                "Задача",
-                                MessageBoxButton.OK,
-                                MessageBoxImage.Information);
+                string message = publishNow
+                    ? (targetStudent != null
+                        ? "Задача выдана студенту " + targetStudent.FullName + "."
+                        : "Задача опубликована для группы.")
+                    : "Задача сохранена как черновик.";
+
+                MessageBox.Show(message, "Задача",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
 
                 Close();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Не удалось сохранить задачу:\n" + ex.Message,
-                                "Ошибка",
-                                MessageBoxButton.OK,
-                                MessageBoxImage.Error);
+                                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

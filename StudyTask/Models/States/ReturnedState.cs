@@ -3,7 +3,7 @@
 namespace StudyTask.Models.States
 {
     /// <summary>
-    /// Работа возвращена на доработку - можно сдать снова
+    /// Работа возвращена на доработку, можно сдать снова
     /// </summary>
     public class ReturnedState : CompletionStateBase
     {
@@ -17,6 +17,15 @@ namespace StudyTask.Models.States
             completion.StudentComment = comment;
             completion.FileLink = fileLink;
             completion.SubmittedAt = now;
+        }
+
+        /// <summary>
+        /// Если дедлайн прошёл перевод в просрочено
+        /// </summary>
+        public override void RefreshOverdue(TaskCompletion completion, DateTime now)
+        {
+            if (completion.Task != null && completion.Task.Deadline < now)
+                completion.Status = WorkStatus.Overdue;
         }
     }
 }

@@ -1,0 +1,49 @@
+﻿<Window x:Class="StudyTask.ReviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Проверка работы"
+        Height="400"
+        Width="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize">
+
+    <StackPanel Margin="24">
+
+        <TextBlock x:Name="TaskTitleTextBlock"
+                   Text="Задача"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,18"/>
+
+        <StackPanel x:Name="GradePanel" Margin="0,0,0,14">
+            <TextBlock Text="Оценка (1–5)" Margin="0,0,0,4"/>
+            <TextBox x:Name="GradeTextBox"
+                     Height="32" Width="100"
+                     HorizontalAlignment="Left"
+                     Padding="6,4"
+                     VerticalContentAlignment="Center"/>
+        </StackPanel>
+
+        <TextBlock x:Name="CommentLabel" Text="Комментарий" Margin="0,0,0,4"/>
+        <TextBox   x:Name="CommentTextBox"
+                   Height="120"
+                   Padding="6,4"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Margin="0,0,0,18"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена"
+                    Width="110" Height="34" Margin="0,0,10,0"
+                    IsCancel="True"/>
+            <Button x:Name="OkButton"
+                    Content="ОК"
+                    Width="110" Height="34"
+                    IsDefault="True"
+                    Click="OkButton_Click"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>
